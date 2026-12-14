@@ -28,6 +28,7 @@ TEST_CS_EXE_SRCS = \
 	releasebadptr.cs \
 	runtimeinterface.cs \
 	seh.cs \
+	sta-wait-pump.cs \
 	system-resources.cs \
 	timezonetest.cs \
 	thread-exit-bk.cs \
