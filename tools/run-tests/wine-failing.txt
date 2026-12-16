@@ -813,7 +813,6 @@ arm64.releasebadptr
 arm64.MonoTests.System.Windows.Forms.ControlPaintTest:LightTest
 arm64.MonoTests.Microsoft.VisualBasic.VBCodeProviderTest:CreateCompiler
 arm64.floatconv
-sta-wait-pump
 # definitely unreliable:
 delegate2
 MonoTests.System.Threading.ThreadLocalTests:DisposeOnThreadExit

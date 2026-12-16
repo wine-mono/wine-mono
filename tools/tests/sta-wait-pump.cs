@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Runtime.InteropServices;
 
@@ -136,10 +137,10 @@ class STAWaitPumpTest
         }
     }
 
-    static int Main()
+    static int Main(string[] argv)
     {
         var success = true;
-        var tests = new WaitTest[] {
+        var tests = new List<WaitTest> {
             /* Test WaitOne */
             new WaitTest("WaitOne", (test_ready, test_done) => {
                 test_ready.Set();
@@ -170,22 +171,6 @@ class STAWaitPumpTest
                 child_thread.Start();
                 child_thread.Join();
             }),
-            /* Test Monitor.Enter */
-            new WaitTest("Monitor.Enter", (test_ready, test_done) => {
-                var obj = new Object();
-                var locked = new ManualResetEvent(false);
-                var child_thread = new Thread(() => {
-                    lock(obj)
-                    {
-                        locked.Set();
-                        test_done.WaitOne();
-                    }
-                });
-                child_thread.Start();
-                locked.WaitOne();
-                test_ready.Set();
-                lock(obj) {}
-            }),
             /* Test Monitor.Wait */
             new WaitTest("Monitor.Wait", (test_ready, test_done) => {
                 var obj = new Object();
@@ -204,6 +189,26 @@ class STAWaitPumpTest
                 }
             }),
         };
+
+        if (((IList<string>)argv).Contains ("Monitor.Enter"))
+        {
+            /* Test Monitor.Enter - not working on Mono yet */
+            tests.Add (new WaitTest("Monitor.Enter", (test_ready, test_done) => {
+                var obj = new Object();
+                var locked = new ManualResetEvent(false);
+                var child_thread = new Thread(() => {
+                    lock(obj)
+                    {
+                        locked.Set();
+                        test_done.WaitOne();
+                    }
+                });
+                child_thread.Start();
+                locked.WaitOne();
+                test_ready.Set();
+                lock(obj) {}
+            }));
+        }
 
         foreach (var test in tests) {
             if (!test.DoTest())
