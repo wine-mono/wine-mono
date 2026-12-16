@@ -39598,6 +39598,7 @@ pinvoke2:test_0_internal_call_signatures
 MonoTests.System.ServiceModel.NetHttpBindingTest:CreateBindingElements
 MonoTests.System.ServiceModel.NetHttpBindingTest:DefaultValues
 floatconv
+sta-wait-pump
 # unreliable:
 MonoTests.System.Threading.Tasks.TaskTests:DoubleWaitTest
 MonoTests.System.Drawing.GDIPlusTest:CreateFont
